@@ -445,7 +445,9 @@
 
             const handleLogin = (e) => {
                 e.preventDefault();
-                if (username === 'Daruewat' && password === '15216171') {
+                // Check against multiple authorized users
+                if ((username === 'Daruewat' && password === '15216171') || 
+                    (username === 'Nitiwat' && password === 'Nitiwat1235')) {
                     setIsLoggedIn(true);
                     setLoginError('');
                 } else {
