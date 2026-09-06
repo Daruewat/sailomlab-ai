@@ -528,7 +528,7 @@
                 } else if (opt.icon) {
                     return <opt.icon className="w-5 h-5 text-slate-500" />;
                 }
-                return null;
+                return <div className="w-6 h-6 rounded-full flex items-center justify-center shrink-0 shadow-sm border border-white/20 bg-slate-400"><Coins className="w-3.5 h-3.5 text-white" /></div>;
             };
 
             const renderSelectedIcon = (opt) => {
@@ -536,7 +536,7 @@
                 if (opt.flagCode) return <img src={`https://flagcdn.com/w40/${opt.flagCode}.png`} alt={opt.display} className="w-6 h-6 rounded-full object-cover shadow-sm border border-white/20" />;
                 if (opt.category === 'metal' || opt.category === 'crypto') return <div className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 shadow-sm border border-white/30 ${opt.bgIcon || 'bg-slate-500'}`}>{opt.category === 'metal' && <Coins className={`w-3.5 h-3.5 ${opt.iconColor}`} />}{opt.category === 'crypto' && <Bitcoin className={`w-3.5 h-3.5 ${opt.iconColor}`} />}</div>;
                 if (Icon) return <Icon className="w-5 h-5 text-white" />;
-                return null;
+                return <div className="w-6 h-6 rounded-full flex items-center justify-center shrink-0 shadow-sm border border-white/30 bg-slate-400"><Coins className="w-3.5 h-3.5 text-white" /></div>;
             };
 
             return (
