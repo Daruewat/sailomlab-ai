@@ -154,6 +154,9 @@
         const Square = (props) => <IconWrapper name="square" {...props} />;
         const OctagonAlert = (props) => <IconWrapper name="octagon-alert" {...props} />;
         const CoffeeIcon = (props) => <IconWrapper name="coffee" {...props} />;
+        const Layers = (props) => <IconWrapper name="layers" {...props} />;
+        const FileDown = (props) => <IconWrapper name="file-down" {...props} />;
+        const Scissors = (props) => <IconWrapper name="scissors" {...props} />;
         
         // --- TRANSLATIONS ---
         const TRANSLATIONS = {
@@ -229,6 +232,34 @@
                 jn_equity_empty: "ยังไม่มีข้อมูลพอสำหรับวาดกราฟ",
                 jn_calendar_title: "ปฏิทินผลกำไร/ขาดทุนรายวัน",
                 jn_validation_error: "กรุณากรอกราคาเข้า, ราคาออก, Stop Loss และ Lot Size ให้ครบก่อนบันทึก",
+                jn_validation_error_open: "กรุณากรอกราคาเข้า, Stop Loss และ Lot Size ให้ครบก่อนบันทึก",
+                jn_open_position_toggle: "ยังไม่ปิดโพซิชัน (บันทึกเป็นโพซิชันที่เปิดอยู่)",
+                jn_open_positions_title: "โพซิชันที่เปิดอยู่",
+                jn_open_positions_empty: "ไม่มีโพซิชันที่เปิดอยู่ตอนนี้",
+                jn_open_positions_count: "โพซิชัน",
+                jn_current_price: "ราคาปัจจุบัน (กรอกเพื่อดูกำไร/ขาดทุน)",
+                jn_unrealized_pnl: "กำไร/ขาดทุนที่ยังไม่รับรู้",
+                jn_close_position: "ปิดโพซิชัน",
+                jn_close_position_title: "ปิดโพซิชัน — {pair}",
+                jn_close_date: "วันที่ปิด",
+                jn_close_exit_price: "ราคาปิด",
+                jn_close_exit_time: "เวลาปิด",
+                jn_close_lots: "จำนวน Lot ที่จะปิด (ปิดหมด = {max})",
+                jn_close_confirm: "ยืนยันปิด",
+                jn_close_cancel: "ยกเลิก",
+                jn_close_partial_note: "(ปิดบางส่วนจากโพซิชันเดิม)",
+                jn_close_error_lots: "จำนวน Lot ที่ปิดต้องมากกว่า 0 และไม่เกินจำนวนที่เปิดอยู่",
+                jn_close_error_price: "กรุณากรอกราคาปิด",
+                jn_remaining_lots: "Lot คงเหลือ",
+                jn_export_report: "ส่งออกรายงาน (PDF)",
+                jn_export_popup_blocked: "กรุณาอนุญาต pop-up ของเบราว์เซอร์เพื่อสร้างรายงาน แล้วลองใหม่",
+                rpt_title: "รายงานผลการเทรด",
+                rpt_generated: "สร้างรายงานเมื่อ",
+                rpt_period: "ช่วงข้อมูล",
+                rpt_all_time: "ทั้งหมด",
+                rpt_summary: "สรุปภาพรวม",
+                rpt_no_trades: "ไม่มีข้อมูลเทรดในช่วงที่เลือก",
+                rpt_print_hint: "กด Ctrl+P หรือ Cmd+P แล้วเลือก \"บันทึกเป็น PDF\" เพื่อดาวน์โหลด",
                 res_margin_warning: "มาร์จิ้นที่ต้องใช้มากกว่ายอดเงินในบัญชี!",
 
                 jn_daily_limit_title: "ถึงขีดจำกัดการขาดทุนวันนี้แล้ว!",
@@ -381,6 +412,34 @@
                 jn_equity_empty: "Not enough data to draw a chart yet",
                 jn_calendar_title: "Daily P&L Calendar",
                 jn_validation_error: "Please fill in entry price, exit price, stop loss and lot size before saving",
+                jn_validation_error_open: "Please fill in entry price, stop loss and lot size before saving",
+                jn_open_position_toggle: "Position still open (log as an open position)",
+                jn_open_positions_title: "Open Positions",
+                jn_open_positions_empty: "No open positions right now",
+                jn_open_positions_count: "position(s)",
+                jn_current_price: "Current price (enter to see unrealized P&L)",
+                jn_unrealized_pnl: "Unrealized P&L",
+                jn_close_position: "Close Position",
+                jn_close_position_title: "Close Position — {pair}",
+                jn_close_date: "Close Date",
+                jn_close_exit_price: "Exit Price",
+                jn_close_exit_time: "Exit Time",
+                jn_close_lots: "Lots to Close (full = {max})",
+                jn_close_confirm: "Confirm Close",
+                jn_close_cancel: "Cancel",
+                jn_close_partial_note: "(Partial close from an open position)",
+                jn_close_error_lots: "Lots to close must be greater than 0 and not exceed the open amount",
+                jn_close_error_price: "Please enter an exit price",
+                jn_remaining_lots: "Remaining Lots",
+                jn_export_report: "Export Report (PDF)",
+                jn_export_popup_blocked: "Please allow pop-ups in your browser to generate the report, then try again",
+                rpt_title: "Trading Performance Report",
+                rpt_generated: "Generated on",
+                rpt_period: "Period",
+                rpt_all_time: "All time",
+                rpt_summary: "Summary",
+                rpt_no_trades: "No trades in the selected period",
+                rpt_print_hint: "Press Ctrl+P or Cmd+P and choose \"Save as PDF\" to download",
                 res_margin_warning: "Required margin exceeds account balance!",
 
                 jn_daily_limit_title: "Daily loss limit reached!",
@@ -797,6 +856,17 @@
             const [jnChecklistChecked, setJnChecklistChecked] = useState([]);
             const [acknowledgeRisk, setAcknowledgeRisk] = useState(false);
 
+            // Open positions / partial close state
+            const [jnIsOpenPosition, setJnIsOpenPosition] = useState(false);
+            const [livePrices, setLivePrices] = useState({});
+            const [closingPositionId, setClosingPositionId] = useState(null);
+            const [closeDate, setCloseDate] = useState(() => new Date().toISOString().slice(0,10));
+            const [closeExitPrice, setCloseExitPrice] = useState('');
+            const [closeExitTime, setCloseExitTime] = useState('');
+            const [closeLots, setCloseLots] = useState('');
+            const [closeError, setCloseError] = useState('');
+            const [closingInProgress, setClosingInProgress] = useState(false);
+
             const TAG_OPTIONS = [
                 { id: 'followed_plan', label_key: 'jn_tag_followed_plan' },
                 { id: 'fomo', label_key: 'jn_tag_fomo' },
@@ -900,6 +970,7 @@
                 setJnTags([]); setJnScreenshot(''); setEditingTradeId(null);
                 setJnChecklistChecked(checklistItems.map(() => false));
                 setAcknowledgeRisk(false);
+                setJnIsOpenPosition(false);
             };
 
             const toggleChecklistCheck = (idx) => {
@@ -940,6 +1011,7 @@
                 setTradesError('');
                 setJnChecklistChecked(checklistItems.map(() => true));
                 setAcknowledgeRisk(true);
+                setJnIsOpenPosition(tr.status === 'open');
             };
 
             const computeTradeMetrics = () => {
@@ -967,20 +1039,32 @@
                 return { rrPlanned, rrActual, pnl };
             };
 
+            // Generic PnL calculator, reused for the close-position flow (any pair/direction/lots)
+            const calcPnl = (pairCfg, direction, entry, exit, lots) => {
+                if (!(entry > 0 && exit > 0 && lots > 0 && pairCfg)) return 0;
+                const priceDiff = direction === 'buy' ? (exit - entry) : (entry - exit);
+                let units = lots * pairCfg.contractSize;
+                return pairCfg.isJpy ? (units * priceDiff) / 150 : units * priceDiff;
+            };
+
             const isJournalFormValid = () => {
-                const basicsOk = (parseFloat(jnEntry) > 0) && (parseFloat(jnExit) > 0) && (parseFloat(jnSl) > 0) && (parseFloat(jnLots) > 0);
+                const basicsOk = jnIsOpenPosition
+                    ? ((parseFloat(jnEntry) > 0) && (parseFloat(jnSl) > 0) && (parseFloat(jnLots) > 0))
+                    : ((parseFloat(jnEntry) > 0) && (parseFloat(jnExit) > 0) && (parseFloat(jnSl) > 0) && (parseFloat(jnLots) > 0));
                 const checklistOk = checklistItems.length === 0 || jnChecklistChecked.filter(Boolean).length === checklistItems.length;
                 return basicsOk && checklistOk;
             };
 
             const submitTrade = () => {
                 if (!sheetUrl) { setTradesError(t.jn_no_url); return; }
-                const basicsOk = (parseFloat(jnEntry) > 0) && (parseFloat(jnExit) > 0) && (parseFloat(jnSl) > 0) && (parseFloat(jnLots) > 0);
-                if (!basicsOk) { setTradesError(t.jn_validation_error); return; }
+                const basicsOk = jnIsOpenPosition
+                    ? ((parseFloat(jnEntry) > 0) && (parseFloat(jnSl) > 0) && (parseFloat(jnLots) > 0))
+                    : ((parseFloat(jnEntry) > 0) && (parseFloat(jnExit) > 0) && (parseFloat(jnSl) > 0) && (parseFloat(jnLots) > 0));
+                if (!basicsOk) { setTradesError(jnIsOpenPosition ? t.jn_validation_error_open : t.jn_validation_error); return; }
                 const checklistOk = checklistItems.length === 0 || jnChecklistChecked.filter(Boolean).length === checklistItems.length;
                 if (!checklistOk) { setTradesError(t.jn_checklist_incomplete); return; }
                 if ((dailyLimitExceeded || streakExceeded) && !acknowledgeRisk) { setTradesError(t.jn_acknowledge_risk); return; }
-                const metrics = computeTradeMetrics();
+                const metrics = jnIsOpenPosition ? { rrPlanned: computeTradeMetrics().rrPlanned, rrActual: 0, pnl: 0 } : computeTradeMetrics();
                 const pairCfg = allPairs[jnPairId];
                 const payload = {
                     action: editingTradeId ? 'update' : 'add',
@@ -990,20 +1074,21 @@
                     pair: pairCfg ? pairCfg.display.split('(')[0].trim() : jnPairId,
                     direction: jnDirection,
                     entryPrice: jnEntry,
-                    exitPrice: jnExit,
+                    exitPrice: jnIsOpenPosition ? '' : jnExit,
                     entryTime: jnEntryTime,
-                    exitTime: jnExitTime,
+                    exitTime: jnIsOpenPosition ? '' : jnExitTime,
                     lots: jnLots,
                     sl: jnSl,
                     tp: jnTp,
                     rrPlanned: metrics.rrPlanned.toFixed(2),
-                    rrActual: metrics.rrActual.toFixed(2),
-                    result: jnResult,
-                    pnl: metrics.pnl.toFixed(2),
+                    rrActual: jnIsOpenPosition ? '' : metrics.rrActual.toFixed(2),
+                    result: jnIsOpenPosition ? 'open' : jnResult,
+                    pnl: jnIsOpenPosition ? '' : metrics.pnl.toFixed(2),
                     strategy: jnStrategy,
                     notes: jnNotes,
                     tags: jnTags.join(','),
-                    screenshotUrl: jnScreenshot
+                    screenshotUrl: jnScreenshot,
+                    status: jnIsOpenPosition ? 'open' : 'closed'
                 };
                 setSavingTrade(true);
                 setTradesError('');
@@ -1036,9 +1121,12 @@
                 }).then(() => loadTrades()).catch(() => loadTrades());
             };
 
-            const uniqueJournalPairs = [...new Set(trades.map(tr => tr.pair))].filter(Boolean);
+            const closedTrades = trades.filter(tr => tr.status !== 'open');
+            const openPositions = trades.filter(tr => tr.status === 'open');
 
-            const filteredTrades = trades.filter(tr => {
+            const uniqueJournalPairs = [...new Set(closedTrades.map(tr => tr.pair))].filter(Boolean);
+
+            const filteredTrades = closedTrades.filter(tr => {
                 if (filterPair !== 'all' && tr.pair !== filterPair) return false;
                 if (filterResult !== 'all' && tr.result !== filterResult) return false;
                 if (filterFrom && tr.date < filterFrom) return false;
@@ -1070,12 +1158,12 @@
 
             // Risk discipline: daily loss limit & losing streak detection
             const todayStr = new Date().toISOString().slice(0,10);
-            const todaysTrades = trades.filter(tr => tr.date === todayStr);
+            const todaysTrades = closedTrades.filter(tr => tr.date === todayStr);
             const todaysPnl = todaysTrades.reduce((sum, tr) => sum + (parseFloat(tr.pnl) || 0), 0);
             const dailyLimitAmount = (parseFloat(balance) || 0) * (parseFloat(dailyLossLimitPercent) || 0) / 100;
             const dailyLimitExceeded = dailyLimitAmount > 0 && todaysPnl <= -dailyLimitAmount;
 
-            const sortedByRecency = [...trades].sort((a, b) => {
+            const sortedByRecency = [...closedTrades].sort((a, b) => {
                 const da = `${a.date || ''} ${a.exitTime || ''}`;
                 const db = `${b.date || ''} ${b.exitTime || ''}`;
                 return db.localeCompare(da);
@@ -1123,6 +1211,165 @@
 
             const pairConfig = allPairs[selectedPairId];
             const currencySymbol = currency === 'USD' ? '$' : '฿';
+
+            // --- Open Positions: partial/full close ---
+            const startClosePosition = (pos) => {
+                setClosingPositionId(pos.id);
+                setCloseDate(new Date().toISOString().slice(0,10));
+                setCloseExitPrice('');
+                setCloseExitTime('');
+                setCloseLots(pos.lots);
+                setCloseError('');
+            };
+
+            const cancelClosePosition = () => {
+                setClosingPositionId(null);
+                setCloseError('');
+            };
+
+            const submitClosePosition = (pos) => {
+                setCloseError('');
+                const exitPrice = parseFloat(closeExitPrice) || 0;
+                const remaining = parseFloat(pos.lots) || 0;
+                const lotsToClose = parseFloat(closeLots) || 0;
+                if (exitPrice <= 0) { setCloseError(t.jn_close_error_price); return; }
+                if (lotsToClose <= 0 || lotsToClose > remaining + 0.0000001) { setCloseError(t.jn_close_error_lots); return; }
+
+                const pairCfg = Object.values(allPairs).find(p => p.display.split('(')[0].trim() === pos.pair);
+                const entry = parseFloat(pos.entryPrice) || 0;
+                const sl = parseFloat(pos.sl) || 0;
+                const slDist = Math.abs(entry - sl);
+                const pnl = calcPnl(pairCfg, pos.direction, entry, exitPrice, lotsToClose);
+                const rrActual = slDist > 0 ? (Math.abs(exitPrice - entry) / slDist) : 0;
+                const result = pnl > 0 ? 'win' : (pnl < 0 ? 'loss' : 'be');
+                const isFullClose = Math.abs(remaining - lotsToClose) < 0.0000001;
+
+                const closedRecord = {
+                    action: 'add',
+                    id: Date.now().toString(),
+                    secret: appSecret,
+                    date: closeDate,
+                    pair: pos.pair,
+                    direction: pos.direction,
+                    entryPrice: pos.entryPrice,
+                    exitPrice: closeExitPrice,
+                    entryTime: pos.entryTime,
+                    exitTime: closeExitTime,
+                    lots: lotsToClose.toString(),
+                    sl: pos.sl,
+                    tp: pos.tp,
+                    rrPlanned: pos.rrPlanned || '0',
+                    rrActual: rrActual.toFixed(2),
+                    result,
+                    pnl: pnl.toFixed(2),
+                    strategy: pos.strategy || '',
+                    notes: isFullClose ? (pos.notes || '') : `${pos.notes ? pos.notes + ' ' : ''}${t.jn_close_partial_note}`,
+                    tags: pos.tags || '',
+                    screenshotUrl: pos.screenshotUrl || '',
+                    status: 'closed'
+                };
+
+                setClosingInProgress(true);
+                fetch(sheetUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(closedRecord)
+                })
+                    .then(res => res.json())
+                    .then(() => {
+                        if (isFullClose) {
+                            return fetch(sheetUrl, {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                                body: JSON.stringify({ action: 'delete', id: pos.id, secret: appSecret })
+                            });
+                        } else {
+                            return fetch(sheetUrl, {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                                body: JSON.stringify({ ...pos, action: 'update', secret: appSecret, lots: (remaining - lotsToClose).toString() })
+                            });
+                        }
+                    })
+                    .then(() => {
+                        setClosingInProgress(false);
+                        setClosingPositionId(null);
+                        loadTrades();
+                    })
+                    .catch(err => {
+                        setClosingInProgress(false);
+                        setCloseError(String(err));
+                    });
+            };
+
+            // --- Export report (opens a printable window; user can "Save as PDF") ---
+            const escapeHtml = (str) => String(str ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+            const exportReport = () => {
+                const reportWindow = window.open('', '_blank');
+                if (!reportWindow) { setTradesError(t.jn_export_popup_blocked); return; }
+
+                const periodLabel = (filterFrom || filterTo)
+                    ? `${filterFrom || '...'} — ${filterTo || '...'}`
+                    : t.rpt_all_time;
+
+                const rows = filteredTrades.map(tr => `
+                    <tr>
+                        <td>${escapeHtml(tr.date)}</td>
+                        <td>${escapeHtml(tr.pair)}</td>
+                        <td>${escapeHtml(tr.direction)}</td>
+                        <td>${escapeHtml(tr.entryPrice)}</td>
+                        <td>${escapeHtml(tr.exitPrice)}</td>
+                        <td>${escapeHtml(tr.lots)}</td>
+                        <td>1:${parseFloat(tr.rrActual || 0).toFixed(2)}</td>
+                        <td>${escapeHtml(tr.result)}</td>
+                        <td style="text-align:right;color:${(parseFloat(tr.pnl)||0) >= 0 ? '#16a34a' : '#dc2626'}">${currencySymbol}${parseFloat(tr.pnl || 0).toLocaleString(undefined,{maximumFractionDigits:0})}</td>
+                        <td>${escapeHtml(tr.strategy)}</td>
+                    </tr>
+                `).join('');
+
+                const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${escapeHtml(t.rpt_title)} - SAILOMLAB.ai</title>
+                <style>
+                    body { font-family: Arial, sans-serif; color: #1e293b; padding: 32px; }
+                    h1 { font-size: 22px; margin-bottom: 4px; }
+                    .meta { color: #64748b; font-size: 12px; margin-bottom: 24px; }
+                    .stats { display: flex; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+                    .stat-box { border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 16px; min-width: 120px; }
+                    .stat-label { font-size: 11px; color: #64748b; }
+                    .stat-value { font-size: 20px; font-weight: bold; }
+                    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+                    th, td { border: 1px solid #e2e8f0; padding: 6px 8px; text-align: left; }
+                    th { background: #f1f5f9; }
+                    .print-hint { margin-top: 24px; font-size: 12px; color: #64748b; }
+                    @media print { .print-hint { display: none; } }
+                </style>
+                </head><body>
+                    <h1>SAILOMLAB.ai — ${escapeHtml(t.rpt_title)}</h1>
+                    <div class="meta">${escapeHtml(t.rpt_generated)}: ${new Date().toLocaleString()} &nbsp;|&nbsp; ${escapeHtml(t.rpt_period)}: ${escapeHtml(periodLabel)}</div>
+                    <div class="stats">
+                        <div class="stat-box"><div class="stat-label">${escapeHtml(t.jn_stat_total)}</div><div class="stat-value">${journalStats.total}</div></div>
+                        <div class="stat-box"><div class="stat-label">${escapeHtml(t.jn_stat_winrate)}</div><div class="stat-value">${journalStats.winRate.toFixed(0)}%</div></div>
+                        <div class="stat-box"><div class="stat-label">${escapeHtml(t.jn_stat_avgrr)}</div><div class="stat-value">1:${journalStats.avgRR.toFixed(2)}</div></div>
+                        <div class="stat-box"><div class="stat-label">${escapeHtml(t.jn_stat_netpnl)}</div><div class="stat-value">${currencySymbol}${journalStats.netPnl.toLocaleString(undefined,{maximumFractionDigits:0})}</div></div>
+                        <div class="stat-box"><div class="stat-label">${escapeHtml(t.jn_stat_pf)}</div><div class="stat-value">${isFinite(journalStats.profitFactor) ? journalStats.profitFactor.toFixed(2) : '∞'}</div></div>
+                    </div>
+                    ${filteredTrades.length === 0 ? `<p>${escapeHtml(t.rpt_no_trades)}</p>` : `
+                    <table>
+                        <thead><tr>
+                            <th>${escapeHtml(t.jn_date)}</th><th>${escapeHtml(t.jn_pair)}</th><th>${escapeHtml(t.jn_direction)}</th>
+                            <th>${escapeHtml(t.jn_entry_price)}</th><th>${escapeHtml(t.jn_exit_price)}</th><th>${escapeHtml(t.jn_lots)}</th>
+                            <th>${escapeHtml(t.jn_actual_rr)}</th><th>${escapeHtml(t.jn_col_result)}</th><th>${escapeHtml(t.jn_col_pnl)}</th><th>${escapeHtml(t.jn_strategy)}</th>
+                        </tr></thead>
+                        <tbody>${rows}</tbody>
+                    </table>
+                    `}
+                    <div class="print-hint">${escapeHtml(t.rpt_print_hint)}</div>
+                </body></html>`;
+
+                reportWindow.document.write(html);
+                reportWindow.document.close();
+                setTimeout(() => { try { reportWindow.print(); } catch(e) {} }, 350);
+            };
 
             // Handlers
             const handleRiskPercentChange = (val) => { setRiskPercent(val); const r = parseFloat(val) || 0; const b = parseFloat(balance) || 0; setRiskAmount((b * r / 100).toFixed(0)); };
@@ -1406,6 +1653,75 @@
                                     </GlassCard>
                                 </div>
 
+                                {/* OPEN POSITIONS */}
+                                <div className="max-w-6xl mx-auto mt-6">
+                                    <GlassCard className="overflow-hidden">
+                                        <div className="px-4 pt-4 pb-2 flex items-center gap-2 text-sm font-bold text-white/90">
+                                            <Layers className="w-4 h-4" />{t.jn_open_positions_title}
+                                            {openPositions.length > 0 && <span className="text-xs font-normal text-blue-200/80">({openPositions.length} {t.jn_open_positions_count})</span>}
+                                        </div>
+                                        {openPositions.length === 0 ? (
+                                            <div className="px-4 pb-4 text-sm text-slate-200/70">{t.jn_open_positions_empty}</div>
+                                        ) : (
+                                            <div className="px-4 pb-4 space-y-3">
+                                                {openPositions.map(pos => {
+                                                    const pairCfg = Object.values(allPairs).find(p => p.display.split('(')[0].trim() === pos.pair);
+                                                    const livePrice = parseFloat(livePrices[pos.id]) || 0;
+                                                    const unrealized = livePrice > 0 ? calcPnl(pairCfg, pos.direction, parseFloat(pos.entryPrice) || 0, livePrice, parseFloat(pos.lots) || 0) : null;
+                                                    const isClosing = closingPositionId === pos.id;
+                                                    return (
+                                                        <div key={pos.id} className="bg-white/5 border border-white/10 rounded-xl p-3">
+                                                            <div className="flex flex-wrap items-center gap-3 justify-between">
+                                                                <div className="flex items-center gap-2">
+                                                                    <span className="font-bold text-white">{pos.pair}</span>
+                                                                    <span className={`px-2 py-0.5 rounded-md text-xs uppercase font-bold ${pos.direction === 'buy' ? 'bg-green-500/20 text-green-200' : 'bg-red-500/20 text-red-200'}`}>{pos.direction}</span>
+                                                                    <span className="text-xs text-blue-200/70">{t.jn_entry_price}: <span className="font-mono text-white/90">{pos.entryPrice}</span></span>
+                                                                    <span className="text-xs text-blue-200/70">{t.jn_remaining_lots}: <span className="font-mono text-white/90">{pos.lots}</span></span>
+                                                                    <span className="text-xs text-blue-200/70">SL: <span className="font-mono text-white/90">{pos.sl || '-'}</span></span>
+                                                                    <span className="text-xs text-blue-200/70">TP: <span className="font-mono text-white/90">{pos.tp || '-'}</span></span>
+                                                                </div>
+                                                                <div className="flex items-center gap-2">
+                                                                    <input type="number" value={livePrices[pos.id] || ''} onChange={(e) => setLivePrices(prev => ({ ...prev, [pos.id]: e.target.value }))} placeholder={t.jn_current_price} className="w-36 bg-white/15 border border-white/20 rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-white/40 focus:outline-none" />
+                                                                    {unrealized !== null && (
+                                                                        <span className={`text-sm font-bold font-mono ${unrealized >= 0 ? 'text-green-300' : 'text-red-300'}`}>{currencySymbol}{unrealized.toLocaleString(undefined,{maximumFractionDigits:0})}</span>
+                                                                    )}
+                                                                    <button onClick={() => startEditTrade(pos)} className="text-blue-200 hover:text-white p-1.5"><Pencil className="w-4 h-4" /></button>
+                                                                    <button onClick={() => isClosing ? cancelClosePosition() : startClosePosition(pos)} className="text-xs font-bold bg-orange-500/70 hover:bg-orange-500/90 text-white px-3 py-1.5 rounded-lg flex items-center gap-1.5"><Scissors className="w-3.5 h-3.5" />{t.jn_close_position}</button>
+                                                                </div>
+                                                            </div>
+                                                            {isClosing && (
+                                                                <div className="mt-3 pt-3 border-t border-white/10 grid grid-cols-2 md:grid-cols-4 gap-2 items-end">
+                                                                    <div className="flex flex-col gap-1">
+                                                                        <label className="text-[11px] text-blue-200/70">{t.jn_close_date}</label>
+                                                                        <input type="date" value={closeDate} onChange={(e) => setCloseDate(e.target.value)} className="bg-white/15 border border-white/20 rounded-lg px-2 py-1.5 text-xs text-white" />
+                                                                    </div>
+                                                                    <div className="flex flex-col gap-1">
+                                                                        <label className="text-[11px] text-blue-200/70">{t.jn_close_exit_price}</label>
+                                                                        <input type="number" value={closeExitPrice} onChange={(e) => setCloseExitPrice(e.target.value)} className="bg-white/15 border border-white/20 rounded-lg px-2 py-1.5 text-xs text-white" />
+                                                                    </div>
+                                                                    <div className="flex flex-col gap-1">
+                                                                        <label className="text-[11px] text-blue-200/70">{t.jn_close_exit_time}</label>
+                                                                        <input type="time" value={closeExitTime} onChange={(e) => setCloseExitTime(e.target.value)} className="bg-white/15 border border-white/20 rounded-lg px-2 py-1.5 text-xs text-white" />
+                                                                    </div>
+                                                                    <div className="flex flex-col gap-1">
+                                                                        <label className="text-[11px] text-blue-200/70">{t.jn_close_lots.replace('{max}', pos.lots)}</label>
+                                                                        <input type="number" value={closeLots} onChange={(e) => setCloseLots(e.target.value)} className="bg-white/15 border border-white/20 rounded-lg px-2 py-1.5 text-xs text-white" />
+                                                                    </div>
+                                                                    {closeError && <div className="col-span-full text-xs text-red-200 bg-red-500/20 rounded-lg p-2">{closeError}</div>}
+                                                                    <div className="col-span-full flex gap-2">
+                                                                        <button onClick={() => submitClosePosition(pos)} disabled={closingInProgress} className="flex-1 bg-[#4285f4] hover:bg-[#3b78e7] disabled:opacity-50 text-white text-sm font-bold py-2 rounded-lg">{t.jn_close_confirm}</button>
+                                                                        <button onClick={cancelClosePosition} className="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white/80 text-sm font-bold">{t.jn_close_cancel}</button>
+                                                                    </div>
+                                                                </div>
+                                                            )}
+                                                        </div>
+                                                    );
+                                                })}
+                                            </div>
+                                        )}
+                                    </GlassCard>
+                                </div>
+
                                 {/* EQUITY CURVE + CALENDAR */}
                                 <div className="max-w-6xl mx-auto mt-6 grid grid-cols-1 lg:grid-cols-5 gap-6">
                                     <GlassCard className="lg:col-span-3 overflow-hidden">
@@ -1414,9 +1730,10 @@
                                     </GlassCard>
                                     <GlassCard className="lg:col-span-2 overflow-hidden">
                                         <div className="px-4 pt-4 flex items-center gap-2 text-sm font-bold text-white/90"><CalendarDays className="w-4 h-4" />{t.jn_calendar_title}</div>
-                                        <CalendarHeatmap trades={trades} t={t} currencySymbol={currencySymbol} month={calendarMonth} onMonthChange={setCalendarMonth} />
+                                        <CalendarHeatmap trades={closedTrades} t={t} currencySymbol={currencySymbol} month={calendarMonth} onMonthChange={setCalendarMonth} />
                                     </GlassCard>
                                 </div>
+
 
                                 <div className="max-w-6xl mx-auto mt-6 flex flex-col lg:flex-row gap-6">
                                     {/* ADD/EDIT TRADE FORM */}
@@ -1433,18 +1750,23 @@
                                         </div>
                                         <div className="grid grid-cols-2 gap-3">
                                             <InputField label={t.jn_entry_price} value={jnEntry} onChange={setJnEntry} placeholder="0.00" />
-                                            <InputField label={t.jn_exit_price} value={jnExit} onChange={setJnExit} placeholder="0.00" />
+                                            {!jnIsOpenPosition && <InputField label={t.jn_exit_price} value={jnExit} onChange={setJnExit} placeholder="0.00" />}
                                         </div>
                                         <div className="grid grid-cols-2 gap-3">
                                             <InputField label={t.jn_entry_time} type="time" value={jnEntryTime} onChange={setJnEntryTime} />
-                                            <InputField label={t.jn_exit_time} type="time" value={jnExitTime} onChange={setJnExitTime} />
+                                            {!jnIsOpenPosition && <InputField label={t.jn_exit_time} type="time" value={jnExitTime} onChange={setJnExitTime} />}
                                         </div>
                                         <div className="grid grid-cols-3 gap-3">
                                             <InputField label={t.jn_lots} value={jnLots} onChange={setJnLots} placeholder="0.01" />
                                             <InputField label={t.jn_sl} value={jnSl} onChange={setJnSl} placeholder="0.00" />
                                             <InputField label={t.jn_tp} value={jnTp} onChange={setJnTp} placeholder="0.00" />
                                         </div>
+                                        <button onClick={() => setJnIsOpenPosition(!jnIsOpenPosition)} className="flex items-center gap-2 text-left text-sm text-white/90 bg-white/5 rounded-xl p-2.5 border border-white/10">
+                                            {jnIsOpenPosition ? <CheckSquare className="w-4 h-4 text-yellow-300 shrink-0" /> : <Square className="w-4 h-4 text-white/40 shrink-0" />}
+                                            <span className="flex items-center gap-1.5"><Layers className="w-3.5 h-3.5" />{t.jn_open_position_toggle}</span>
+                                        </button>
                                         <InputField label={t.jn_strategy} type="text" value={jnStrategy} onChange={setJnStrategy} placeholder={t.jn_strategy_ph} />
+                                        {!jnIsOpenPosition && (
                                         <div className="flex flex-col gap-1.5">
                                             <label className="text-sm font-bold text-white ml-1">{t.jn_result}</label>
                                             <div className="flex gap-2">
@@ -1453,6 +1775,7 @@
                                                 <button onClick={() => setJnResult('be')} className={`flex-1 py-2 rounded-lg text-xs font-bold border transition-all ${jnResult === 'be' ? 'bg-slate-400/80 border-white text-white' : 'bg-white/10 border-white/10 text-white/70'}`}>{t.jn_be}</button>
                                             </div>
                                         </div>
+                                        )}
                                         <div className="flex flex-col gap-1.5">
                                             <label className="text-sm font-bold text-white ml-1 flex items-center gap-1.5"><Tag className="w-3.5 h-3.5" />{t.jn_tags_label}</label>
                                             <div className="flex flex-wrap gap-1.5">
@@ -1525,7 +1848,10 @@
                                         <div className="flex-1 bg-white/10 backdrop-blur-sm rounded-xl border border-white/20 shadow-lg overflow-hidden flex flex-col min-h-[400px]">
                                             <div className="flex justify-between items-center p-4 border-b border-white/10 bg-white/5">
                                                 <h2 className="text-lg font-bold text-white flex items-center gap-2"><BookOpen className="w-5 h-5" />{t.jn_table_title}</h2>
-                                                <button onClick={loadTrades} className="text-sm text-blue-100 hover:text-white flex items-center gap-1.5 bg-white/10 px-3 py-1.5 rounded-lg transition-colors"><RefreshCw className={`w-4 h-4 ${tradesLoading ? 'animate-spin' : ''}`} />{t.jn_refresh}</button>
+                                                <div className="flex items-center gap-2">
+                                                    <button onClick={exportReport} className="text-sm text-blue-100 hover:text-white flex items-center gap-1.5 bg-white/10 px-3 py-1.5 rounded-lg transition-colors"><FileDown className="w-4 h-4" />{t.jn_export_report}</button>
+                                                    <button onClick={loadTrades} className="text-sm text-blue-100 hover:text-white flex items-center gap-1.5 bg-white/10 px-3 py-1.5 rounded-lg transition-colors"><RefreshCw className={`w-4 h-4 ${tradesLoading ? 'animate-spin' : ''}`} />{t.jn_refresh}</button>
+                                                </div>
                                             </div>
                                             <div className="overflow-auto custom-scrollbar flex-1">
                                                 {filteredTrades.length === 0 ? (
