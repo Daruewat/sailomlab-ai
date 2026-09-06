@@ -150,6 +150,10 @@
         const CalendarDays = (props) => <IconWrapper name="calendar-days" {...props} />;
         const Pencil = (props) => <IconWrapper name="pencil" {...props} />;
         const Info = (props) => <IconWrapper name="info" {...props} />;
+        const CheckSquare = (props) => <IconWrapper name="check-square" {...props} />;
+        const Square = (props) => <IconWrapper name="square" {...props} />;
+        const OctagonAlert = (props) => <IconWrapper name="octagon-alert" {...props} />;
+        const CoffeeIcon = (props) => <IconWrapper name="coffee" {...props} />;
         
         // --- TRANSLATIONS ---
         const TRANSLATIONS = {
@@ -226,6 +230,32 @@
                 jn_calendar_title: "ปฏิทินผลกำไร/ขาดทุนรายวัน",
                 jn_validation_error: "กรุณากรอกราคาเข้า, ราคาออก, Stop Loss และ Lot Size ให้ครบก่อนบันทึก",
                 res_margin_warning: "มาร์จิ้นที่ต้องใช้มากกว่ายอดเงินในบัญชี!",
+
+                jn_daily_limit_title: "ถึงขีดจำกัดการขาดทุนวันนี้แล้ว!",
+                jn_daily_limit_desc: "วันนี้ขาดทุนสะสมเกินขีดจำกัดที่ตั้งไว้ ({limit}) แล้ว แนะนำให้หยุดเทรดสำหรับวันนี้",
+                jn_streak_title: "แพ้ติดต่อกัน {count} ไม้แล้ว!",
+                jn_streak_desc: "ระวัง Revenge Trading — พิจารณาพักสักครู่ก่อนเข้าไม้ถัดไป",
+                jn_acknowledge_risk: "ผมรับทราบความเสี่ยงแล้ว และยืนยันจะบันทึกเทรดนี้ต่อ",
+                jn_checklist_title: "เช็คลิสต์ก่อนเข้าไม้",
+                jn_checklist_incomplete: "กรุณาติ๊กเช็คลิสต์ให้ครบก่อนบันทึกเทรด",
+                stg_risk_rules_title: "กฎการบริหารความเสี่ยง",
+                stg_daily_limit: "ขีดจำกัดขาดทุนต่อวัน (% ของยอดเงิน)",
+                stg_max_streak: "เตือนเมื่อแพ้ติดต่อกันกี่ไม้",
+                stg_checklist_title: "เช็คลิสต์ก่อนเข้าไม้ (แก้ไขได้)",
+                stg_checklist_add: "เพิ่มหัวข้อ",
+                stg_checklist_ph: "พิมพ์หัวข้อเช็คลิสต์ใหม่...",
+                stg_pairs_title: "จัดการคู่เทรด",
+                stg_pairs_builtin: "คู่เทรดพื้นฐาน (แก้ไม่ได้)",
+                stg_pairs_custom: "คู่เทรดที่คุณเพิ่มเอง",
+                stg_pairs_none: "ยังไม่มีคู่เทรดที่เพิ่มเอง",
+                stg_pair_id: "สัญลักษณ์ (เช่น NZDUSD)",
+                stg_pair_display: "ชื่อที่แสดง (เช่น NZDUSD (Kiwi))",
+                stg_pair_category: "หมวดหมู่",
+                stg_pair_contract_size: "ขนาดสัญญา (Contract Size)",
+                stg_pair_tv_symbol: "สัญลักษณ์กราฟ TradingView (เช่น FX:NZDUSD)",
+                stg_pair_flag: "รหัสธงชาติ 2 ตัวอักษร ถ้ามี (เช่น nz)",
+                stg_pair_isjpy: "คู่นี้เทียบกับเยน (JPY)",
+                stg_pair_add: "เพิ่มคู่เทรด",
 
                 label_balance: "ยอดเงินในบัญชี",
                 label_leverage: "เลเวอเรจ",
@@ -352,6 +382,32 @@
                 jn_calendar_title: "Daily P&L Calendar",
                 jn_validation_error: "Please fill in entry price, exit price, stop loss and lot size before saving",
                 res_margin_warning: "Required margin exceeds account balance!",
+
+                jn_daily_limit_title: "Daily loss limit reached!",
+                jn_daily_limit_desc: "Today's cumulative loss has exceeded your set limit ({limit}). Consider stopping trading for today.",
+                jn_streak_title: "{count} losses in a row!",
+                jn_streak_desc: "Watch out for revenge trading — consider taking a break before the next trade.",
+                jn_acknowledge_risk: "I acknowledge the risk and want to log this trade anyway",
+                jn_checklist_title: "Pre-Trade Checklist",
+                jn_checklist_incomplete: "Please check off all checklist items before saving",
+                stg_risk_rules_title: "Risk Management Rules",
+                stg_daily_limit: "Daily Loss Limit (% of balance)",
+                stg_max_streak: "Warn after this many losses in a row",
+                stg_checklist_title: "Pre-Trade Checklist (editable)",
+                stg_checklist_add: "Add Item",
+                stg_checklist_ph: "Type a new checklist item...",
+                stg_pairs_title: "Manage Trading Pairs",
+                stg_pairs_builtin: "Built-in Pairs (not editable)",
+                stg_pairs_custom: "Your Custom Pairs",
+                stg_pairs_none: "No custom pairs added yet",
+                stg_pair_id: "Symbol (e.g. NZDUSD)",
+                stg_pair_display: "Display Name (e.g. NZDUSD (Kiwi))",
+                stg_pair_category: "Category",
+                stg_pair_contract_size: "Contract Size",
+                stg_pair_tv_symbol: "TradingView Symbol (e.g. FX:NZDUSD)",
+                stg_pair_flag: "2-letter flag code, optional (e.g. nz)",
+                stg_pair_isjpy: "This pair is quoted against JPY",
+                stg_pair_add: "Add Pair",
 
                 label_balance: "Balance",
                 label_leverage: "Leverage",
@@ -710,6 +766,15 @@
             const [jnScreenshot, setJnScreenshot] = useState('');
             const [editingTradeId, setEditingTradeId] = useState(null);
             const [appSecret, setAppSecret] = useState('');
+            const [customPairs, setCustomPairs] = useState([]);
+            const [newPairId, setNewPairId] = useState('');
+            const [newPairDisplay, setNewPairDisplay] = useState('');
+            const [newPairCategory, setNewPairCategory] = useState('forex');
+            const [newPairContractSize, setNewPairContractSize] = useState('100000');
+            const [newPairTvSymbol, setNewPairTvSymbol] = useState('');
+            const [newPairIsJpy, setNewPairIsJpy] = useState(false);
+            const [newPairFlagCode, setNewPairFlagCode] = useState('');
+            const [customPairError, setCustomPairError] = useState('');
 
             // Journal filters
             const [filterPair, setFilterPair] = useState('all');
@@ -718,6 +783,19 @@
             const [filterTo, setFilterTo] = useState('');
             const [filterSearch, setFilterSearch] = useState('');
             const [calendarMonth, setCalendarMonth] = useState(() => { const d = new Date(); return { y: d.getFullYear(), m: d.getMonth() }; });
+
+            // Risk discipline settings
+            const [dailyLossLimitPercent, setDailyLossLimitPercent] = useState(5);
+            const [maxLosingStreak, setMaxLosingStreak] = useState(3);
+            const [checklistItems, setChecklistItems] = useState([
+                'เข้าตามระบบ/แผนที่วางไว้',
+                'เช็คข่าวสำคัญวันนี้แล้ว',
+                'ขนาด Lot ตรงกับความเสี่ยงที่ตั้งไว้',
+                'ไม่ได้เทรดเพราะอารมณ์ (โกรธ, อยากเอาคืน)'
+            ]);
+            const [newChecklistItem, setNewChecklistItem] = useState('');
+            const [jnChecklistChecked, setJnChecklistChecked] = useState([]);
+            const [acknowledgeRisk, setAcknowledgeRisk] = useState(false);
 
             const TAG_OPTIONS = [
                 { id: 'followed_plan', label_key: 'jn_tag_followed_plan' },
@@ -739,6 +817,9 @@
                     if (saved.defaultLeverage) setDefaultLeverage(saved.defaultLeverage);
                     if (saved.sheetUrl) setSheetUrl(saved.sheetUrl);
                     if (saved.appSecret) setAppSecret(saved.appSecret);
+                    if (saved.dailyLossLimitPercent !== undefined) setDailyLossLimitPercent(saved.dailyLossLimitPercent);
+                    if (saved.maxLosingStreak !== undefined) setMaxLosingStreak(saved.maxLosingStreak);
+                    if (saved.checklistItems && Array.isArray(saved.checklistItems) && saved.checklistItems.length > 0) setChecklistItems(saved.checklistItems);
                     const amt = (balance * (saved.defaultRisk || defaultRisk) / 100);
                     setRiskAmount(amt.toFixed(0));
                     setRiskPercent(saved.defaultRisk || defaultRisk);
@@ -753,7 +834,20 @@
                     const savedHistory = JSON.parse(localStorage.getItem('sailomlab_calc_history') || '[]');
                     if (Array.isArray(savedHistory)) setHistory(savedHistory);
                 } catch(e) {}
+                try {
+                    const savedPairs = JSON.parse(localStorage.getItem('sailomlab_custom_pairs') || '[]');
+                    if (Array.isArray(savedPairs)) setCustomPairs(savedPairs);
+                } catch(e) {}
             }, []);
+
+            // Keep checklist-checked array in sync with checklist item count
+            useEffect(() => {
+                setJnChecklistChecked(prev => {
+                    if (prev.length === checklistItems.length) return prev;
+                    const next = checklistItems.map((_, i) => prev[i] || false);
+                    return next;
+                });
+            }, [checklistItems.length]);
 
             // Persist calculator history to localStorage whenever it changes
             useEffect(() => {
@@ -761,6 +855,13 @@
                     localStorage.setItem('sailomlab_calc_history', JSON.stringify(history));
                 } catch(e) {}
             }, [history]);
+
+            // Persist custom trading pairs whenever they change
+            useEffect(() => {
+                try {
+                    localStorage.setItem('sailomlab_custom_pairs', JSON.stringify(customPairs));
+                } catch(e) {}
+            }, [customPairs]);
 
             // Fetch trades whenever we have a sheet URL and switch to journal tab
             useEffect(() => {
@@ -778,7 +879,10 @@
                     .then(res => res.json())
                     .then(data => {
                         if (data && data.error) { setTradesError(data.error); setTrades([]); setTradesLoading(false); return; }
-                        const list = Array.isArray(data) ? data : [];
+                        let list = Array.isArray(data) ? data : [];
+                        // Google Sheets sometimes auto-converts the date text into a full
+                        // date-time value; normalize back to a plain YYYY-MM-DD string.
+                        list = list.map(tr => ({ ...tr, date: tr.date ? String(tr.date).slice(0, 10) : tr.date }));
                         list.sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
                         setTrades(list);
                         setTradesLoading(false);
@@ -794,10 +898,29 @@
                 setJnLots(''); setJnSl(''); setJnTp(''); setJnStrategy(''); setJnNotes('');
                 setJnResult('win'); setJnDate(new Date().toISOString().slice(0,10));
                 setJnTags([]); setJnScreenshot(''); setEditingTradeId(null);
+                setJnChecklistChecked(checklistItems.map(() => false));
+                setAcknowledgeRisk(false);
+            };
+
+            const toggleChecklistCheck = (idx) => {
+                setJnChecklistChecked(prev => {
+                    const next = [...prev];
+                    next[idx] = !next[idx];
+                    return next;
+                });
+            };
+
+            const addChecklistItem = () => {
+                if (!newChecklistItem.trim()) return;
+                setChecklistItems(prev => [...prev, newChecklistItem.trim()]);
+                setNewChecklistItem('');
+            };
+            const removeChecklistItem = (idx) => {
+                setChecklistItems(prev => prev.filter((_, i) => i !== idx));
             };
 
             const startEditTrade = (tr) => {
-                const matchingPairKey = Object.keys(PAIRS_DATA).find(key => PAIRS_DATA[key].display.split('(')[0].trim() === tr.pair) || jnPairId;
+                const matchingPairKey = Object.keys(allPairs).find(key => allPairs[key].display.split('(')[0].trim() === tr.pair) || jnPairId;
                 setJnPairId(matchingPairKey);
                 setJnDirection(tr.direction || 'buy');
                 setJnDate(tr.date || new Date().toISOString().slice(0,10));
@@ -815,6 +938,8 @@
                 setJnScreenshot(tr.screenshotUrl || '');
                 setEditingTradeId(tr.id);
                 setTradesError('');
+                setJnChecklistChecked(checklistItems.map(() => true));
+                setAcknowledgeRisk(true);
             };
 
             const computeTradeMetrics = () => {
@@ -823,7 +948,7 @@
                 const sl = parseFloat(jnSl) || 0;
                 const tp = parseFloat(jnTp) || 0;
                 const lots = parseFloat(jnLots) || 0;
-                const pairCfg = PAIRS_DATA[jnPairId];
+                const pairCfg = allPairs[jnPairId];
                 const slDist = Math.abs(entry - sl);
                 const tpDist = Math.abs(tp - entry);
                 const rrPlanned = slDist > 0 ? (tpDist / slDist) : 0;
@@ -843,14 +968,20 @@
             };
 
             const isJournalFormValid = () => {
-                return (parseFloat(jnEntry) > 0) && (parseFloat(jnExit) > 0) && (parseFloat(jnSl) > 0) && (parseFloat(jnLots) > 0);
+                const basicsOk = (parseFloat(jnEntry) > 0) && (parseFloat(jnExit) > 0) && (parseFloat(jnSl) > 0) && (parseFloat(jnLots) > 0);
+                const checklistOk = checklistItems.length === 0 || jnChecklistChecked.filter(Boolean).length === checklistItems.length;
+                return basicsOk && checklistOk;
             };
 
             const submitTrade = () => {
                 if (!sheetUrl) { setTradesError(t.jn_no_url); return; }
-                if (!isJournalFormValid()) { setTradesError(t.jn_validation_error); return; }
+                const basicsOk = (parseFloat(jnEntry) > 0) && (parseFloat(jnExit) > 0) && (parseFloat(jnSl) > 0) && (parseFloat(jnLots) > 0);
+                if (!basicsOk) { setTradesError(t.jn_validation_error); return; }
+                const checklistOk = checklistItems.length === 0 || jnChecklistChecked.filter(Boolean).length === checklistItems.length;
+                if (!checklistOk) { setTradesError(t.jn_checklist_incomplete); return; }
+                if ((dailyLimitExceeded || streakExceeded) && !acknowledgeRisk) { setTradesError(t.jn_acknowledge_risk); return; }
                 const metrics = computeTradeMetrics();
-                const pairCfg = PAIRS_DATA[jnPairId];
+                const pairCfg = allPairs[jnPairId];
                 const payload = {
                     action: editingTradeId ? 'update' : 'add',
                     id: editingTradeId || Date.now().toString(),
@@ -937,7 +1068,60 @@
                 return { total, winRate, avgRR, netPnl, profitFactor };
             })();
 
-            const pairConfig = PAIRS_DATA[selectedPairId];
+            // Risk discipline: daily loss limit & losing streak detection
+            const todayStr = new Date().toISOString().slice(0,10);
+            const todaysTrades = trades.filter(tr => tr.date === todayStr);
+            const todaysPnl = todaysTrades.reduce((sum, tr) => sum + (parseFloat(tr.pnl) || 0), 0);
+            const dailyLimitAmount = (parseFloat(balance) || 0) * (parseFloat(dailyLossLimitPercent) || 0) / 100;
+            const dailyLimitExceeded = dailyLimitAmount > 0 && todaysPnl <= -dailyLimitAmount;
+
+            const sortedByRecency = [...trades].sort((a, b) => {
+                const da = `${a.date || ''} ${a.exitTime || ''}`;
+                const db = `${b.date || ''} ${b.exitTime || ''}`;
+                return db.localeCompare(da);
+            });
+            let currentLosingStreak = 0;
+            for (const tr of sortedByRecency) {
+                if (tr.result === 'loss') currentLosingStreak++;
+                else break;
+            }
+            const streakExceeded = maxLosingStreak > 0 && currentLosingStreak >= parseInt(maxLosingStreak);
+
+            // Merge built-in pairs with user-added custom pairs
+            const allPairs = { ...PAIRS_DATA };
+            customPairs.forEach(p => { allPairs[p.id] = p; });
+
+            const addCustomPair = () => {
+                setCustomPairError('');
+                const id = newPairId.trim().toUpperCase();
+                if (!id) { setCustomPairError('กรุณากรอกสัญลักษณ์คู่เทรด'); return; }
+                if (allPairs[id]) { setCustomPairError('มีคู่เทรดนี้อยู่แล้ว'); return; }
+                if (!newPairDisplay.trim()) { setCustomPairError('กรุณากรอกชื่อที่แสดง'); return; }
+                const contractSize = parseFloat(newPairContractSize) || 0;
+                if (contractSize <= 0) { setCustomPairError('กรุณากรอกขนาดสัญญา (Contract Size) ให้ถูกต้อง'); return; }
+                const newPair = {
+                    id,
+                    category: newPairCategory,
+                    display: newPairDisplay.trim(),
+                    type: newPairCategory,
+                    contractSize,
+                    isJpy: newPairIsJpy,
+                    tvSymbol: newPairTvSymbol.trim() || id,
+                    ...(newPairFlagCode.trim() ? { flagCode: newPairFlagCode.trim().toLowerCase() } : {}),
+                    ...(newPairCategory === 'metal' ? { bgIcon: 'bg-yellow-500', iconColor: 'text-yellow-100' } : {}),
+                    ...(newPairCategory === 'crypto' ? { bgIcon: 'bg-orange-500', iconColor: 'text-white' } : {}),
+                };
+                setCustomPairs(prev => [...prev, newPair]);
+                setNewPairId(''); setNewPairDisplay(''); setNewPairTvSymbol(''); setNewPairFlagCode(''); setNewPairIsJpy(false);
+            };
+
+            const removeCustomPair = (id) => {
+                setCustomPairs(prev => prev.filter(p => p.id !== id));
+                if (selectedPairId === id) setSelectedPairId('XAUUSD');
+                if (jnPairId === id) setJnPairId('XAUUSD');
+            };
+
+            const pairConfig = allPairs[selectedPairId];
             const currencySymbol = currency === 'USD' ? '$' : '฿';
 
             // Handlers
@@ -1002,8 +1186,8 @@
             };
 
             const restoreHistory = (item) => {
-                const matchingPairKey = Object.keys(PAIRS_DATA).find(key => PAIRS_DATA[key].display.includes(item.pair));
-                if(matchingPairKey) { setSelectedPairId(matchingPairKey); setActiveCategory(PAIRS_DATA[matchingPairKey].category); }
+                const matchingPairKey = Object.keys(allPairs).find(key => allPairs[key].display.includes(item.pair));
+                if(matchingPairKey) { setSelectedPairId(matchingPairKey); setActiveCategory(allPairs[matchingPairKey].category); }
                 setDirection(item.side);
                 setEntryPrice(item.entry);
                 setStopLoss(item.sl);
@@ -1019,13 +1203,14 @@
                 setLeverage(defaultLeverage);
                 try {
                     localStorage.setItem('sailomlab_settings', JSON.stringify({
-                        lang, currency, defaultRisk, defaultLeverage, sheetUrl, appSecret
+                        lang, currency, defaultRisk, defaultLeverage, sheetUrl, appSecret,
+                        dailyLossLimitPercent, maxLosingStreak, checklistItems
                     }));
                 } catch(e) {}
                 setActiveTab('calc');
             };
 
-            const filteredPairs = Object.values(PAIRS_DATA).filter(p => p.category === activeCategory);
+            const filteredPairs = Object.values(allPairs).filter(p => p.category === activeCategory);
 
             // RENDER LOGIN SCREEN IF NOT LOGGED IN
             if (!isLoggedIn) {
@@ -1142,7 +1327,7 @@
                                             <InputField label={t.label_risk_percent} value={riskPercent} onChange={handleRiskPercentChange} prefix="%" hasTooltip={true} />
                                             <InputField label={t.label_risk_amount} value={riskAmount} onChange={handleRiskAmountChange} prefix={currencySymbol} hasTooltip={true} />
                                         </div>
-                                        <CustomSelect label={t.label_asset} value={activeCategory} options={ASSET_CATEGORIES} onChange={(val) => { setActiveCategory(val); const firstPair = Object.values(PAIRS_DATA).find(p => p.category === val); if(firstPair) setSelectedPairId(firstPair.id); }} placeholder="Select Asset" icon={ASSET_CATEGORIES.find(c => c.id === activeCategory)?.icon} t={t} />
+                                        <CustomSelect label={t.label_asset} value={activeCategory} options={ASSET_CATEGORIES} onChange={(val) => { setActiveCategory(val); const firstPair = Object.values(allPairs).find(p => p.category === val); if(firstPair) setSelectedPairId(firstPair.id); }} placeholder="Select Asset" icon={ASSET_CATEGORIES.find(c => c.id === activeCategory)?.icon} t={t} />
                                         <CustomSelect label={t.label_pair} value={selectedPairId} options={filteredPairs} onChange={setSelectedPairId} placeholder="Select Pair" hasSearch={true} t={t} icon={Coins} />
                                         <div className="flex flex-col gap-1.5">
                                             <label className="text-sm font-bold text-white ml-1">{t.label_direction}</label>
@@ -1174,6 +1359,26 @@
                                         <AlertCircle className="w-5 h-5 shrink-0" />
                                         <span className="text-sm font-medium">{t.jn_no_url}</span>
                                         <button onClick={() => setActiveTab('settings')} className="ml-auto text-xs font-bold bg-yellow-300/30 hover:bg-yellow-300/40 px-3 py-1.5 rounded-lg transition-colors whitespace-nowrap">{t.menu_settings}</button>
+                                    </div>
+                                )}
+
+                                {dailyLimitExceeded && (
+                                    <div className="max-w-6xl mx-auto mt-4 bg-red-500/25 border border-red-400/50 rounded-xl p-4 flex items-start gap-3 text-red-100">
+                                        <OctagonAlert className="w-5 h-5 shrink-0 mt-0.5" />
+                                        <div>
+                                            <div className="font-bold text-sm">{t.jn_daily_limit_title}</div>
+                                            <div className="text-xs mt-0.5 opacity-90">{t.jn_daily_limit_desc.replace('{limit}', `${currencySymbol}${dailyLimitAmount.toLocaleString(undefined,{maximumFractionDigits:0})}`)}</div>
+                                        </div>
+                                    </div>
+                                )}
+
+                                {streakExceeded && (
+                                    <div className="max-w-6xl mx-auto mt-4 bg-orange-500/25 border border-orange-400/50 rounded-xl p-4 flex items-start gap-3 text-orange-100">
+                                        <CoffeeIcon className="w-5 h-5 shrink-0 mt-0.5" />
+                                        <div>
+                                            <div className="font-bold text-sm">{t.jn_streak_title.replace('{count}', currentLosingStreak)}</div>
+                                            <div className="text-xs mt-0.5 opacity-90">{t.jn_streak_desc}</div>
+                                        </div>
                                     </div>
                                 )}
 
@@ -1218,7 +1423,7 @@
                                     <GlassCard className="p-6 space-y-4 w-full lg:w-[380px] shrink-0 h-fit">
                                         <h3 className="text-lg font-bold flex items-center gap-2">{editingTradeId ? <Pencil className="w-5 h-5" /> : <Plus className="w-5 h-5" />}{editingTradeId ? t.jn_edit_trade : t.jn_add_trade}</h3>
                                         <InputField label={t.jn_date} type="date" value={jnDate} onChange={setJnDate} />
-                                        <CustomSelect label={t.jn_pair} value={jnPairId} options={Object.values(PAIRS_DATA)} onChange={setJnPairId} placeholder="Select Pair" hasSearch={true} t={t} icon={Coins} />
+                                        <CustomSelect label={t.jn_pair} value={jnPairId} options={Object.values(allPairs)} onChange={setJnPairId} placeholder="Select Pair" hasSearch={true} t={t} icon={Coins} />
                                         <div className="flex flex-col gap-1.5">
                                             <label className="text-sm font-bold text-white ml-1">{t.jn_direction}</label>
                                             <div className="flex gap-3">
@@ -1261,6 +1466,26 @@
                                             <label className="text-sm font-bold text-white ml-1">{t.jn_notes}</label>
                                             <textarea value={jnNotes} onChange={e => setJnNotes(e.target.value)} placeholder={t.jn_notes_ph} rows={3} className="w-full bg-white/15 border border-white/20 rounded-xl px-4 py-3 text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-white/30 text-sm resize-none" />
                                         </div>
+
+                                        {checklistItems.length > 0 && (
+                                            <div className="flex flex-col gap-1.5 bg-white/5 rounded-xl p-3 border border-white/10">
+                                                <label className="text-sm font-bold text-white flex items-center gap-1.5"><CheckSquare className="w-3.5 h-3.5" />{t.jn_checklist_title}</label>
+                                                {checklistItems.map((item, idx) => (
+                                                    <button key={idx} onClick={() => toggleChecklistCheck(idx)} className="flex items-center gap-2 text-left text-sm text-white/90 hover:text-white py-0.5">
+                                                        {jnChecklistChecked[idx] ? <CheckSquare className="w-4 h-4 text-green-300 shrink-0" /> : <Square className="w-4 h-4 text-white/40 shrink-0" />}
+                                                        <span className={jnChecklistChecked[idx] ? 'line-through opacity-60' : ''}>{item}</span>
+                                                    </button>
+                                                ))}
+                                            </div>
+                                        )}
+
+                                        {(dailyLimitExceeded || streakExceeded) && (
+                                            <button onClick={() => setAcknowledgeRisk(!acknowledgeRisk)} className="flex items-start gap-2 text-left text-xs text-red-100 bg-red-500/20 border border-red-400/30 rounded-xl p-3">
+                                                {acknowledgeRisk ? <CheckSquare className="w-4 h-4 text-red-200 shrink-0 mt-0.5" /> : <Square className="w-4 h-4 text-red-200/60 shrink-0 mt-0.5" />}
+                                                <span>{t.jn_acknowledge_risk}</span>
+                                            </button>
+                                        )}
+
                                         {tradesError && <div className="text-xs text-red-200 bg-red-500/20 rounded-lg p-2">{tradesError}</div>}
                                         <div className="flex gap-2">
                                             <button onClick={submitTrade} disabled={savingTrade || !sheetUrl} className="flex-1 bg-[#4285f4] hover:bg-[#3b78e7] disabled:opacity-50 disabled:cursor-not-allowed border border-white/10 text-white font-bold text-base py-3 rounded-xl shadow-lg transition-all active:scale-[0.98] flex items-center justify-center gap-2">
@@ -1436,6 +1661,106 @@
                                         <input type="text" value={appSecret} onChange={(e) => setAppSecret(e.target.value)} placeholder={t.stg_secret_ph} className="w-full h-12 rounded-lg bg-blue-50 border border-blue-100 px-4 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:bg-white transition-all font-medium text-sm" />
                                         <p className="text-xs text-slate-400">{t.stg_secret_help}</p>
                                     </div>
+
+                                    <div className="space-y-4 pt-4 border-t border-slate-100">
+                                        <label className="text-sm font-bold text-slate-700 flex items-center gap-1.5"><OctagonAlert className="w-4 h-4" />{t.stg_risk_rules_title}</label>
+                                        <div className="space-y-2">
+                                            <label className="text-xs font-semibold text-slate-500">{t.stg_daily_limit}</label>
+                                            <input type="number" value={dailyLossLimitPercent} onChange={(e) => setDailyLossLimitPercent(e.target.value)} className="w-full h-12 rounded-lg bg-blue-50 border border-blue-100 px-4 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:bg-white transition-all font-medium" />
+                                        </div>
+                                        <div className="space-y-2">
+                                            <label className="text-xs font-semibold text-slate-500">{t.stg_max_streak}</label>
+                                            <input type="number" value={maxLosingStreak} onChange={(e) => setMaxLosingStreak(e.target.value)} className="w-full h-12 rounded-lg bg-blue-50 border border-blue-100 px-4 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:bg-white transition-all font-medium" />
+                                        </div>
+                                    </div>
+
+                                    <div className="space-y-2 pt-4 border-t border-slate-100">
+                                        <label className="text-sm font-bold text-slate-700 flex items-center gap-1.5"><CheckSquare className="w-4 h-4" />{t.stg_checklist_title}</label>
+                                        <div className="space-y-2">
+                                            {checklistItems.map((item, idx) => (
+                                                <div key={idx} className="flex items-center gap-2 bg-blue-50 border border-blue-100 rounded-lg px-3 py-2">
+                                                    <span className="flex-1 text-sm text-slate-700">{item}</span>
+                                                    <button onClick={() => removeChecklistItem(idx)} className="text-red-400 hover:text-red-600"><XCircle className="w-4 h-4" /></button>
+                                                </div>
+                                            ))}
+                                        </div>
+                                        <div className="flex gap-2">
+                                            <input type="text" value={newChecklistItem} onChange={(e) => setNewChecklistItem(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addChecklistItem(); } }} placeholder={t.stg_checklist_ph} className="flex-1 h-11 rounded-lg bg-blue-50 border border-blue-100 px-3 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:bg-white transition-all text-sm" />
+                                            <button onClick={addChecklistItem} className="px-4 h-11 rounded-lg bg-slate-700 hover:bg-slate-800 text-white text-sm font-bold flex items-center gap-1.5 shrink-0"><Plus className="w-4 h-4" />{t.stg_checklist_add}</button>
+                                        </div>
+                                    </div>
+
+                                    <div className="space-y-3 pt-4 border-t border-slate-100">
+                                        <label className="text-sm font-bold text-slate-700 flex items-center gap-1.5"><Coins className="w-4 h-4" />{t.stg_pairs_title}</label>
+
+                                        <div>
+                                            <div className="text-xs font-semibold text-slate-500 mb-1.5">{t.stg_pairs_builtin}</div>
+                                            <div className="flex flex-wrap gap-1.5">
+                                                {Object.values(PAIRS_DATA).map(p => (
+                                                    <span key={p.id} className="px-2 py-1 rounded-md bg-slate-100 text-slate-500 text-[11px] font-semibold">{p.id}</span>
+                                                ))}
+                                            </div>
+                                        </div>
+
+                                        <div>
+                                            <div className="text-xs font-semibold text-slate-500 mb-1.5">{t.stg_pairs_custom}</div>
+                                            {customPairs.length === 0 ? (
+                                                <div className="text-xs text-slate-400">{t.stg_pairs_none}</div>
+                                            ) : (
+                                                <div className="space-y-1.5">
+                                                    {customPairs.map(p => (
+                                                        <div key={p.id} className="flex items-center gap-2 bg-blue-50 border border-blue-100 rounded-lg px-3 py-2">
+                                                            <span className="flex-1 text-sm text-slate-700"><span className="font-bold">{p.id}</span> — {p.display}</span>
+                                                            <button onClick={() => removeCustomPair(p.id)} className="text-red-400 hover:text-red-600"><XCircle className="w-4 h-4" /></button>
+                                                        </div>
+                                                    ))}
+                                                </div>
+                                            )}
+                                        </div>
+
+                                        <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+                                            <div className="grid grid-cols-2 gap-3">
+                                                <div className="space-y-1">
+                                                    <label className="text-xs font-semibold text-slate-500">{t.stg_pair_id}</label>
+                                                    <input type="text" value={newPairId} onChange={(e) => setNewPairId(e.target.value)} className="w-full h-10 rounded-lg bg-white border border-slate-200 px-3 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-400 text-sm" />
+                                                </div>
+                                                <div className="space-y-1">
+                                                    <label className="text-xs font-semibold text-slate-500">{t.stg_pair_category}</label>
+                                                    <select value={newPairCategory} onChange={(e) => setNewPairCategory(e.target.value)} className="w-full h-10 rounded-lg bg-white border border-slate-200 px-3 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-400 text-sm">
+                                                        <option value="forex">Forex</option>
+                                                        <option value="metal">Metal</option>
+                                                        <option value="crypto">Crypto</option>
+                                                        <option value="indices">Indices</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div className="space-y-1">
+                                                <label className="text-xs font-semibold text-slate-500">{t.stg_pair_display}</label>
+                                                <input type="text" value={newPairDisplay} onChange={(e) => setNewPairDisplay(e.target.value)} className="w-full h-10 rounded-lg bg-white border border-slate-200 px-3 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-400 text-sm" />
+                                            </div>
+                                            <div className="grid grid-cols-2 gap-3">
+                                                <div className="space-y-1">
+                                                    <label className="text-xs font-semibold text-slate-500">{t.stg_pair_contract_size}</label>
+                                                    <input type="number" value={newPairContractSize} onChange={(e) => setNewPairContractSize(e.target.value)} className="w-full h-10 rounded-lg bg-white border border-slate-200 px-3 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-400 text-sm" />
+                                                </div>
+                                                <div className="space-y-1">
+                                                    <label className="text-xs font-semibold text-slate-500">{t.stg_pair_flag}</label>
+                                                    <input type="text" value={newPairFlagCode} onChange={(e) => setNewPairFlagCode(e.target.value)} placeholder="us, eu, gb..." className="w-full h-10 rounded-lg bg-white border border-slate-200 px-3 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-400 text-sm" />
+                                                </div>
+                                            </div>
+                                            <div className="space-y-1">
+                                                <label className="text-xs font-semibold text-slate-500">{t.stg_pair_tv_symbol}</label>
+                                                <input type="text" value={newPairTvSymbol} onChange={(e) => setNewPairTvSymbol(e.target.value)} placeholder="FX:NZDUSD" className="w-full h-10 rounded-lg bg-white border border-slate-200 px-3 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-400 text-sm" />
+                                            </div>
+                                            <button onClick={() => setNewPairIsJpy(!newPairIsJpy)} className="flex items-center gap-2 text-sm text-slate-600">
+                                                {newPairIsJpy ? <CheckSquare className="w-4 h-4 text-blue-500" /> : <Square className="w-4 h-4 text-slate-400" />}
+                                                {t.stg_pair_isjpy}
+                                            </button>
+                                            {customPairError && <div className="text-xs text-red-500 bg-red-50 rounded-lg p-2">{customPairError}</div>}
+                                            <button onClick={addCustomPair} className="px-4 h-10 rounded-lg bg-slate-700 hover:bg-slate-800 text-white text-sm font-bold flex items-center gap-1.5"><Plus className="w-4 h-4" />{t.stg_pair_add}</button>
+                                        </div>
+                                    </div>
+
                                     <button onClick={saveSettings} className="w-fit px-8 py-3 mt-4 bg-[#4285f4] hover:bg-[#3b78e7] text-white font-bold rounded-lg shadow-lg transition-all active:scale-95 flex items-center gap-2">{t.stg_save}</button>
                                 </div>
                             </div>
