@@ -131,6 +131,15 @@
         const User = (props) => <IconWrapper name="user" {...props} />;
         const Lock = (props) => <IconWrapper name="lock" {...props} />;
         const LogOut = (props) => <IconWrapper name="log-out" {...props} />;
+        const Plus = (props) => <IconWrapper name="plus" {...props} />;
+        const BookOpen = (props) => <IconWrapper name="book-open" {...props} />;
+        const Target = (props) => <IconWrapper name="target" {...props} />;
+        const Percent = (props) => <IconWrapper name="percent" {...props} />;
+        const Wallet = (props) => <IconWrapper name="wallet" {...props} />;
+        const RefreshCw = (props) => <IconWrapper name="refresh-cw" {...props} />;
+        const XCircle = (props) => <IconWrapper name="x-circle" {...props} />;
+        const Edit3 = (props) => <IconWrapper name="edit-3" {...props} />;
+        const AlertCircle = (props) => <IconWrapper name="alert-circle" {...props} />;
         
         // --- TRANSLATIONS ---
         const TRANSLATIONS = {
@@ -138,8 +147,46 @@
                 app_name: "SAILOMLAB.ai",
                 menu_home: "หน้าหลัก",
                 menu_calc: "เครื่องคำนวณ",
+                menu_journal: "บันทึกเทรด",
                 menu_history: "ประวัติ",
                 menu_settings: "ตั้งค่า",
+
+                jn_title: "บันทึกการเทรด",
+                jn_add_trade: "บันทึกเทรดใหม่",
+                jn_date: "วันที่",
+                jn_pair: "คู่เทรด",
+                jn_direction: "ทิศทาง",
+                jn_entry_price: "ราคาเข้า",
+                jn_exit_price: "ราคาออก",
+                jn_entry_time: "เวลาเข้า",
+                jn_exit_time: "เวลาออก",
+                jn_lots: "Lot Size",
+                jn_sl: "Stop Loss",
+                jn_tp: "Take Profit",
+                jn_strategy: "กลยุทธ์ / Setup",
+                jn_strategy_ph: "เช่น Breakout, Pullback...",
+                jn_notes: "บันทึกเพิ่มเติม",
+                jn_notes_ph: "สิ่งที่เรียนรู้ ทำตามแผนไหม อารมณ์ตอนเทรด...",
+                jn_result: "ผลลัพธ์",
+                jn_win: "ชนะ",
+                jn_loss: "แพ้",
+                jn_be: "เท่าทุน",
+                jn_save_trade: "บันทึกเทรด",
+                jn_saving: "กำลังบันทึก...",
+                jn_stat_total: "จำนวนเทรดทั้งหมด",
+                jn_stat_winrate: "อัตราชนะ",
+                jn_stat_avgrr: "RR เฉลี่ย",
+                jn_stat_netpnl: "กำไร/ขาดทุนสุทธิ",
+                jn_stat_pf: "Profit Factor",
+                jn_table_title: "รายการเทรดทั้งหมด",
+                jn_refresh: "รีเฟรช",
+                jn_empty: "ยังไม่ได้เชื่อมต่อ Google Sheet หรือยังไม่มีข้อมูล ไปที่ตั้งค่าเพื่อใส่ลิงก์ Apps Script ก่อนครับ",
+                jn_no_url: "กรุณาตั้งค่าลิงก์ Google Sheet ในหน้าตั้งค่าก่อนใช้งานบันทึกเทรด",
+                jn_delete_confirm: "ลบเทรดนี้?",
+                jn_planned_rr: "RR แผน",
+                jn_actual_rr: "RR จริง",
+                jn_col_result: "ผล",
+                jn_col_pnl: "P&L",
                 
                 label_balance: "ยอดเงินในบัญชี",
                 label_leverage: "เลเวอเรจ",
@@ -184,6 +231,9 @@
                 stg_currency: "สกุลเงิน",
                 stg_def_risk: "เปอร์เซ็นต์ความเสี่ยงเริ่มต้น",
                 stg_def_lev: "เลเวอเรจเริ่มต้น",
+                stg_sheet_url: "ลิงก์ Google Apps Script (สำหรับบันทึกเทรด)",
+                stg_sheet_url_ph: "วาง Web App URL จาก Google Apps Script ที่นี่...",
+                stg_sheet_help: "ยังไม่มีลิงก์? ดูวิธีตั้งค่า Google Sheet ฟรีได้ที่ปุ่มด้านล่าง",
                 stg_save: "บันทึกการตั้งค่า",
                 stg_saved_msg: "บันทึกการตั้งค่าเรียบร้อยแล้ว",
             },
@@ -191,8 +241,46 @@
                 app_name: "SAILOMLAB.ai",
                 menu_home: "Home",
                 menu_calc: "Calculator",
+                menu_journal: "Journal",
                 menu_history: "History",
                 menu_settings: "Settings",
+
+                jn_title: "Trade Journal",
+                jn_add_trade: "Log New Trade",
+                jn_date: "Date",
+                jn_pair: "Pair",
+                jn_direction: "Direction",
+                jn_entry_price: "Entry Price",
+                jn_exit_price: "Exit Price",
+                jn_entry_time: "Entry Time",
+                jn_exit_time: "Exit Time",
+                jn_lots: "Lot Size",
+                jn_sl: "Stop Loss",
+                jn_tp: "Take Profit",
+                jn_strategy: "Strategy / Setup",
+                jn_strategy_ph: "e.g. Breakout, Pullback...",
+                jn_notes: "Notes",
+                jn_notes_ph: "What you learned, followed plan?, emotions...",
+                jn_result: "Result",
+                jn_win: "Win",
+                jn_loss: "Loss",
+                jn_be: "Breakeven",
+                jn_save_trade: "Save Trade",
+                jn_saving: "Saving...",
+                jn_stat_total: "Total Trades",
+                jn_stat_winrate: "Win Rate",
+                jn_stat_avgrr: "Avg RR",
+                jn_stat_netpnl: "Net P&L",
+                jn_stat_pf: "Profit Factor",
+                jn_table_title: "All Trades",
+                jn_refresh: "Refresh",
+                jn_empty: "Google Sheet not connected yet, or no trades logged. Go to Settings to add your Apps Script link.",
+                jn_no_url: "Please set your Google Sheet link in Settings before using the Journal.",
+                jn_delete_confirm: "Delete this trade?",
+                jn_planned_rr: "Planned RR",
+                jn_actual_rr: "Actual RR",
+                jn_col_result: "Result",
+                jn_col_pnl: "P&L",
                 
                 label_balance: "Balance",
                 label_leverage: "Leverage",
@@ -237,6 +325,9 @@
                 stg_currency: "Currency",
                 stg_def_risk: "Default Risk Percentage",
                 stg_def_lev: "Default Leverage",
+                stg_sheet_url: "Google Apps Script Link (for Trade Journal)",
+                stg_sheet_url_ph: "Paste your Apps Script Web App URL here...",
+                stg_sheet_help: "Don't have a link yet? See setup instructions in the button below",
                 stg_save: "Save Settings",
                 stg_saved_msg: "Settings saved successfully",
             }
@@ -429,12 +520,169 @@
             const [results, setResults] = useState(null);
             const [history, setHistory] = useState([]);
 
+            // Journal / Google Sheet state
+            const [sheetUrl, setSheetUrl] = useState('');
+            const [trades, setTrades] = useState([]);
+            const [tradesLoading, setTradesLoading] = useState(false);
+            const [tradesError, setTradesError] = useState('');
+            const [savingTrade, setSavingTrade] = useState(false);
+            const [jnDate, setJnDate] = useState(() => new Date().toISOString().slice(0,10));
+            const [jnPairId, setJnPairId] = useState('XAUUSD');
+            const [jnDirection, setJnDirection] = useState('buy');
+            const [jnEntry, setJnEntry] = useState('');
+            const [jnExit, setJnExit] = useState('');
+            const [jnEntryTime, setJnEntryTime] = useState('');
+            const [jnExitTime, setJnExitTime] = useState('');
+            const [jnLots, setJnLots] = useState('');
+            const [jnSl, setJnSl] = useState('');
+            const [jnTp, setJnTp] = useState('');
+            const [jnStrategy, setJnStrategy] = useState('');
+            const [jnNotes, setJnNotes] = useState('');
+            const [jnResult, setJnResult] = useState('win');
+
+            // Load settings + last state from localStorage on first mount
             useEffect(() => {
-                const amt = (balance * defaultRisk / 100);
-                setRiskAmount(amt.toFixed(0));
-                setRiskPercent(defaultRisk);
-                setLeverage(defaultLeverage);
+                try {
+                    const saved = JSON.parse(localStorage.getItem('sailomlab_settings') || '{}');
+                    if (saved.lang) setLang(saved.lang);
+                    if (saved.currency) setCurrency(saved.currency);
+                    if (saved.defaultRisk) setDefaultRisk(saved.defaultRisk);
+                    if (saved.defaultLeverage) setDefaultLeverage(saved.defaultLeverage);
+                    if (saved.sheetUrl) setSheetUrl(saved.sheetUrl);
+                    const amt = (balance * (saved.defaultRisk || defaultRisk) / 100);
+                    setRiskAmount(amt.toFixed(0));
+                    setRiskPercent(saved.defaultRisk || defaultRisk);
+                    setLeverage(saved.defaultLeverage || defaultLeverage);
+                } catch(e) {
+                    const amt = (balance * defaultRisk / 100);
+                    setRiskAmount(amt.toFixed(0));
+                    setRiskPercent(defaultRisk);
+                    setLeverage(defaultLeverage);
+                }
             }, []);
+
+            // Fetch trades whenever we have a sheet URL and switch to journal tab
+            useEffect(() => {
+                if (sheetUrl && activeTab === 'journal') {
+                    loadTrades();
+                }
+            }, [sheetUrl, activeTab]);
+
+            const loadTrades = () => {
+                if (!sheetUrl) return;
+                setTradesLoading(true);
+                setTradesError('');
+                fetch(sheetUrl)
+                    .then(res => res.json())
+                    .then(data => {
+                        const list = Array.isArray(data) ? data : [];
+                        list.sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
+                        setTrades(list);
+                        setTradesLoading(false);
+                    })
+                    .catch(err => {
+                        setTradesError(String(err));
+                        setTradesLoading(false);
+                    });
+            };
+
+            const resetJournalForm = () => {
+                setJnEntry(''); setJnExit(''); setJnEntryTime(''); setJnExitTime('');
+                setJnLots(''); setJnSl(''); setJnTp(''); setJnStrategy(''); setJnNotes('');
+                setJnResult('win'); setJnDate(new Date().toISOString().slice(0,10));
+            };
+
+            const computeTradeMetrics = () => {
+                const entry = parseFloat(jnEntry) || 0;
+                const exit = parseFloat(jnExit) || 0;
+                const sl = parseFloat(jnSl) || 0;
+                const tp = parseFloat(jnTp) || 0;
+                const lots = parseFloat(jnLots) || 0;
+                const pairCfg = PAIRS_DATA[jnPairId];
+                const slDist = Math.abs(entry - sl);
+                const tpDist = Math.abs(tp - entry);
+                const rrPlanned = slDist > 0 ? (tpDist / slDist) : 0;
+
+                let pnl = 0;
+                if (entry > 0 && exit > 0 && lots > 0 && pairCfg) {
+                    const priceDiff = jnDirection === 'buy' ? (exit - entry) : (entry - exit);
+                    let units = lots * pairCfg.contractSize;
+                    if (pairCfg.isJpy) {
+                        pnl = (units * priceDiff) / 150;
+                    } else {
+                        pnl = units * priceDiff;
+                    }
+                }
+                const rrActual = slDist > 0 && entry > 0 && exit > 0 ? (Math.abs(exit - entry) / slDist) : 0;
+                return { rrPlanned, rrActual, pnl };
+            };
+
+            const submitTrade = () => {
+                if (!sheetUrl) { setTradesError(t.jn_no_url); return; }
+                const metrics = computeTradeMetrics();
+                const pairCfg = PAIRS_DATA[jnPairId];
+                const payload = {
+                    action: 'add',
+                    id: Date.now().toString(),
+                    date: jnDate,
+                    pair: pairCfg ? pairCfg.display.split('(')[0].trim() : jnPairId,
+                    direction: jnDirection,
+                    entryPrice: jnEntry,
+                    exitPrice: jnExit,
+                    entryTime: jnEntryTime,
+                    exitTime: jnExitTime,
+                    lots: jnLots,
+                    sl: jnSl,
+                    tp: jnTp,
+                    rrPlanned: metrics.rrPlanned.toFixed(2),
+                    rrActual: metrics.rrActual.toFixed(2),
+                    result: jnResult,
+                    pnl: metrics.pnl.toFixed(2),
+                    strategy: jnStrategy,
+                    notes: jnNotes
+                };
+                setSavingTrade(true);
+                setTradesError('');
+                fetch(sheetUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                })
+                    .then(res => res.json())
+                    .then(() => {
+                        setSavingTrade(false);
+                        resetJournalForm();
+                        loadTrades();
+                    })
+                    .catch(err => {
+                        setSavingTrade(false);
+                        setTradesError(String(err));
+                    });
+            };
+
+            const deleteTrade = (id) => {
+                if (!sheetUrl) return;
+                if (!window.confirm(t.jn_delete_confirm)) return;
+                setTrades(prev => prev.filter(tr => tr.id !== id));
+                fetch(sheetUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action: 'delete', id: id })
+                }).then(() => loadTrades()).catch(() => loadTrades());
+            };
+
+            const journalStats = (() => {
+                const total = trades.length;
+                const wins = trades.filter(tr => tr.result === 'win').length;
+                const winRate = total > 0 ? (wins / total * 100) : 0;
+                const rrValues = trades.map(tr => parseFloat(tr.rrActual) || 0).filter(v => v > 0);
+                const avgRR = rrValues.length > 0 ? (rrValues.reduce((a,b) => a+b, 0) / rrValues.length) : 0;
+                const netPnl = trades.reduce((sum, tr) => sum + (parseFloat(tr.pnl) || 0), 0);
+                const grossWin = trades.reduce((sum, tr) => { const p = parseFloat(tr.pnl) || 0; return p > 0 ? sum + p : sum; }, 0);
+                const grossLoss = trades.reduce((sum, tr) => { const p = parseFloat(tr.pnl) || 0; return p < 0 ? sum + Math.abs(p) : sum; }, 0);
+                const profitFactor = grossLoss > 0 ? (grossWin / grossLoss) : (grossWin > 0 ? Infinity : 0);
+                return { total, winRate, avgRR, netPnl, profitFactor };
+            })();
 
             const pairConfig = PAIRS_DATA[selectedPairId];
             const currencySymbol = currency === 'USD' ? '$' : '฿';
@@ -510,8 +758,11 @@
                 setRiskPercent(defaultRisk);
                 handleRiskPercentChange(defaultRisk);
                 setLeverage(defaultLeverage);
-                // In a real app we would use a toast here
-                // alert(t.stg_saved_msg); 
+                try {
+                    localStorage.setItem('sailomlab_settings', JSON.stringify({
+                        lang, currency, defaultRisk, defaultLeverage, sheetUrl
+                    }));
+                } catch(e) {}
                 setActiveTab('calc');
             };
 
@@ -595,6 +846,7 @@
                             </div>
                             <div className="hidden lg:flex items-center gap-6 text-sm font-medium text-blue-100">
                                 <button onClick={() => setActiveTab('calc')} className={`hover:text-white transition-colors ${activeTab === 'calc' ? 'text-white border-b-2 border-white pb-0.5' : ''}`}>{t.menu_calc}</button>
+                                <button onClick={() => setActiveTab('journal')} className={`hover:text-white transition-colors ${activeTab === 'journal' ? 'text-white border-b-2 border-white pb-0.5' : ''}`}>{t.menu_journal}</button>
                                 <button onClick={() => setActiveTab('history')} className={`hover:text-white transition-colors ${activeTab === 'history' ? 'text-white border-b-2 border-white pb-0.5' : ''}`}>{t.menu_history}</button>
                                 <button onClick={() => setActiveTab('settings')} className={`hover:text-white transition-colors ${activeTab === 'settings' ? 'text-white border-b-2 border-white pb-0.5' : ''}`}>{t.menu_settings}</button>
                             </div>
@@ -653,6 +905,137 @@
                                     <iframe key={selectedPairId} src={`https://s.tradingview.com/widgetembed/?frameElementId=tradingview_widget&symbol=${pairConfig.tvSymbol}&interval=60&hidesidetoolbar=0&hidetoptoolbar=0&symboledit=1&saveimage=1&toolbarbg=f1f3f6&studies=[]&hideideas=1&theme=light&style=1&timezone=Asia%2FBangkok&withdateranges=1&studies_overrides={}&overrides={}&enabled_features=[]&disabled_features=[]&locale=en&utm_source=&utm_medium=widget&utm_campaign=chart&utm_term=${pairConfig.tvSymbol}`} className="w-full h-full border-0 bg-white" title="TradingView Chart" allowTransparency="true" scrolling="no" />
                                 </div>
                             </>
+                        )}
+
+                        {/* JOURNAL */}
+                        {activeTab === 'journal' && (
+                            <div className="w-full h-full overflow-y-auto custom-scrollbar animate-in fade-in zoom-in-95 duration-200 pb-10">
+                                {!sheetUrl && (
+                                    <div className="max-w-4xl mx-auto mt-4 bg-yellow-400/20 border border-yellow-300/40 rounded-xl p-4 flex items-center gap-3 text-yellow-100">
+                                        <AlertCircle className="w-5 h-5 shrink-0" />
+                                        <span className="text-sm font-medium">{t.jn_no_url}</span>
+                                        <button onClick={() => setActiveTab('settings')} className="ml-auto text-xs font-bold bg-yellow-300/30 hover:bg-yellow-300/40 px-3 py-1.5 rounded-lg transition-colors whitespace-nowrap">{t.menu_settings}</button>
+                                    </div>
+                                )}
+
+                                {/* STATS ROW */}
+                                <div className="max-w-6xl mx-auto mt-4 grid grid-cols-2 md:grid-cols-5 gap-4">
+                                    <GlassCard className="p-4 flex flex-col gap-1">
+                                        <div className="flex items-center gap-1.5 text-blue-100 text-xs font-medium"><BookOpen className="w-3.5 h-3.5" />{t.jn_stat_total}</div>
+                                        <div className="text-2xl font-bold text-white">{journalStats.total}</div>
+                                    </GlassCard>
+                                    <GlassCard className="p-4 flex flex-col gap-1">
+                                        <div className="flex items-center gap-1.5 text-blue-100 text-xs font-medium"><Percent className="w-3.5 h-3.5" />{t.jn_stat_winrate}</div>
+                                        <div className="text-2xl font-bold text-white">{journalStats.winRate.toFixed(0)}%</div>
+                                    </GlassCard>
+                                    <GlassCard className="p-4 flex flex-col gap-1">
+                                        <div className="flex items-center gap-1.5 text-blue-100 text-xs font-medium"><Target className="w-3.5 h-3.5" />{t.jn_stat_avgrr}</div>
+                                        <div className="text-2xl font-bold text-white">1:{journalStats.avgRR.toFixed(2)}</div>
+                                    </GlassCard>
+                                    <GlassCard className="p-4 flex flex-col gap-1">
+                                        <div className="flex items-center gap-1.5 text-blue-100 text-xs font-medium"><Wallet className="w-3.5 h-3.5" />{t.jn_stat_netpnl}</div>
+                                        <div className={`text-2xl font-bold ${journalStats.netPnl >= 0 ? 'text-green-300' : 'text-red-300'}`}>{currencySymbol}{journalStats.netPnl.toLocaleString(undefined,{maximumFractionDigits:0})}</div>
+                                    </GlassCard>
+                                    <GlassCard className="p-4 flex flex-col gap-1">
+                                        <div className="flex items-center gap-1.5 text-blue-100 text-xs font-medium"><TrendingUp className="w-3.5 h-3.5" />{t.jn_stat_pf}</div>
+                                        <div className="text-2xl font-bold text-white">{isFinite(journalStats.profitFactor) ? journalStats.profitFactor.toFixed(2) : '∞'}</div>
+                                    </GlassCard>
+                                </div>
+
+                                <div className="max-w-6xl mx-auto mt-6 flex flex-col lg:flex-row gap-6">
+                                    {/* ADD TRADE FORM */}
+                                    <GlassCard className="p-6 space-y-4 w-full lg:w-[380px] shrink-0 h-fit">
+                                        <h3 className="text-lg font-bold flex items-center gap-2"><Plus className="w-5 h-5" />{t.jn_add_trade}</h3>
+                                        <InputField label={t.jn_date} type="date" value={jnDate} onChange={setJnDate} />
+                                        <CustomSelect label={t.jn_pair} value={jnPairId} options={Object.values(PAIRS_DATA)} onChange={setJnPairId} placeholder="Select Pair" hasSearch={true} t={t} icon={Coins} />
+                                        <div className="flex flex-col gap-1.5">
+                                            <label className="text-sm font-bold text-white ml-1">{t.jn_direction}</label>
+                                            <div className="flex gap-3">
+                                                <button onClick={() => setJnDirection('buy')} className={`flex-1 py-2.5 rounded-xl font-bold text-sm transition-all border ${jnDirection === 'buy' ? 'bg-[#3b82f6] border-white text-white shadow-lg' : 'bg-white/10 border-white/10 text-white/80'}`}>{t.btn_buy}</button>
+                                                <button onClick={() => setJnDirection('sell')} className={`flex-1 py-2.5 rounded-xl font-bold text-sm transition-all border ${jnDirection === 'sell' ? 'bg-[#ec4899] border-white text-white shadow-lg' : 'bg-white/10 border-white/10 text-white/80'}`}>{t.btn_sell}</button>
+                                            </div>
+                                        </div>
+                                        <div className="grid grid-cols-2 gap-3">
+                                            <InputField label={t.jn_entry_price} value={jnEntry} onChange={setJnEntry} placeholder="0.00" />
+                                            <InputField label={t.jn_exit_price} value={jnExit} onChange={setJnExit} placeholder="0.00" />
+                                        </div>
+                                        <div className="grid grid-cols-2 gap-3">
+                                            <InputField label={t.jn_entry_time} type="time" value={jnEntryTime} onChange={setJnEntryTime} />
+                                            <InputField label={t.jn_exit_time} type="time" value={jnExitTime} onChange={setJnExitTime} />
+                                        </div>
+                                        <div className="grid grid-cols-3 gap-3">
+                                            <InputField label={t.jn_lots} value={jnLots} onChange={setJnLots} placeholder="0.01" />
+                                            <InputField label={t.jn_sl} value={jnSl} onChange={setJnSl} placeholder="0.00" />
+                                            <InputField label={t.jn_tp} value={jnTp} onChange={setJnTp} placeholder="0.00" />
+                                        </div>
+                                        <InputField label={t.jn_strategy} type="text" value={jnStrategy} onChange={setJnStrategy} placeholder={t.jn_strategy_ph} />
+                                        <div className="flex flex-col gap-1.5">
+                                            <label className="text-sm font-bold text-white ml-1">{t.jn_result}</label>
+                                            <div className="flex gap-2">
+                                                <button onClick={() => setJnResult('win')} className={`flex-1 py-2 rounded-lg text-xs font-bold border transition-all ${jnResult === 'win' ? 'bg-green-500/80 border-white text-white' : 'bg-white/10 border-white/10 text-white/70'}`}>{t.jn_win}</button>
+                                                <button onClick={() => setJnResult('loss')} className={`flex-1 py-2 rounded-lg text-xs font-bold border transition-all ${jnResult === 'loss' ? 'bg-red-500/80 border-white text-white' : 'bg-white/10 border-white/10 text-white/70'}`}>{t.jn_loss}</button>
+                                                <button onClick={() => setJnResult('be')} className={`flex-1 py-2 rounded-lg text-xs font-bold border transition-all ${jnResult === 'be' ? 'bg-slate-400/80 border-white text-white' : 'bg-white/10 border-white/10 text-white/70'}`}>{t.jn_be}</button>
+                                            </div>
+                                        </div>
+                                        <div className="flex flex-col gap-1.5">
+                                            <label className="text-sm font-bold text-white ml-1">{t.jn_notes}</label>
+                                            <textarea value={jnNotes} onChange={e => setJnNotes(e.target.value)} placeholder={t.jn_notes_ph} rows={3} className="w-full bg-white/15 border border-white/20 rounded-xl px-4 py-3 text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-white/30 text-sm resize-none" />
+                                        </div>
+                                        {tradesError && <div className="text-xs text-red-200 bg-red-500/20 rounded-lg p-2">{tradesError}</div>}
+                                        <button onClick={submitTrade} disabled={savingTrade || !sheetUrl} className="w-full bg-[#4285f4] hover:bg-[#3b78e7] disabled:opacity-50 disabled:cursor-not-allowed border border-white/10 text-white font-bold text-base py-3 rounded-xl shadow-lg transition-all active:scale-[0.98] flex items-center justify-center gap-2">
+                                            {savingTrade ? t.jn_saving : t.jn_save_trade}
+                                        </button>
+                                    </GlassCard>
+
+                                    {/* TRADES TABLE */}
+                                    <div className="flex-1 bg-white/10 backdrop-blur-sm rounded-xl border border-white/20 shadow-lg overflow-hidden flex flex-col min-h-[400px]">
+                                        <div className="flex justify-between items-center p-4 border-b border-white/10 bg-white/5">
+                                            <h2 className="text-lg font-bold text-white flex items-center gap-2"><BookOpen className="w-5 h-5" />{t.jn_table_title}</h2>
+                                            <button onClick={loadTrades} className="text-sm text-blue-100 hover:text-white flex items-center gap-1.5 bg-white/10 px-3 py-1.5 rounded-lg transition-colors"><RefreshCw className={`w-4 h-4 ${tradesLoading ? 'animate-spin' : ''}`} />{t.jn_refresh}</button>
+                                        </div>
+                                        <div className="overflow-auto custom-scrollbar flex-1">
+                                            {trades.length === 0 ? (
+                                                <div className="p-8 text-center text-slate-200/80 text-sm">{t.jn_empty}</div>
+                                            ) : (
+                                                <table className="w-full text-left border-collapse">
+                                                    <thead className="text-xs uppercase text-blue-100 sticky top-0 bg-[#4A90E2]/90 z-10 backdrop-blur-md">
+                                                        <tr>
+                                                            <th className="p-3 font-semibold">{t.jn_date}</th>
+                                                            <th className="p-3 font-semibold">{t.jn_pair}</th>
+                                                            <th className="p-3 font-semibold">{t.jn_direction}</th>
+                                                            <th className="p-3 font-semibold">{t.jn_planned_rr}</th>
+                                                            <th className="p-3 font-semibold">{t.jn_actual_rr}</th>
+                                                            <th className="p-3 font-semibold">{t.jn_col_result}</th>
+                                                            <th className="p-3 font-semibold text-right">{t.jn_col_pnl}</th>
+                                                            <th className="p-3"></th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody className="text-sm font-medium">
+                                                        {trades.map((tr, idx) => (
+                                                            <tr key={tr.id || idx} className="group border-b border-white/5 hover:bg-white/10 transition-colors">
+                                                                <td className="p-3 text-white/90 whitespace-nowrap">{tr.date}</td>
+                                                                <td className="p-3 font-bold text-white">{tr.pair}</td>
+                                                                <td className="p-3"><span className={`px-2 py-0.5 rounded-md text-xs uppercase font-bold ${tr.direction === 'buy' ? 'bg-green-500/20 text-green-200' : 'bg-red-500/20 text-red-200'}`}>{tr.direction}</span></td>
+                                                                <td className="p-3 font-mono text-white/80">1:{parseFloat(tr.rrPlanned || 0).toFixed(2)}</td>
+                                                                <td className="p-3 font-mono text-white/80">1:{parseFloat(tr.rrActual || 0).toFixed(2)}</td>
+                                                                <td className="p-3">
+                                                                    <span className={`px-2 py-0.5 rounded-md text-xs uppercase font-bold ${tr.result === 'win' ? 'bg-green-500/20 text-green-200' : tr.result === 'loss' ? 'bg-red-500/20 text-red-200' : 'bg-slate-400/20 text-slate-200'}`}>
+                                                                        {tr.result === 'win' ? t.jn_win : tr.result === 'loss' ? t.jn_loss : t.jn_be}
+                                                                    </span>
+                                                                </td>
+                                                                <td className={`p-3 text-right font-mono font-bold ${(parseFloat(tr.pnl)||0) >= 0 ? 'text-green-300' : 'text-red-300'}`}>{currencySymbol}{parseFloat(tr.pnl || 0).toLocaleString(undefined,{maximumFractionDigits:0})}</td>
+                                                                <td className="p-3 text-right">
+                                                                    <button onClick={() => deleteTrade(tr.id)} className="opacity-0 group-hover:opacity-100 text-red-200 hover:text-red-100 transition-opacity"><XCircle className="w-4 h-4" /></button>
+                                                                </td>
+                                                            </tr>
+                                                        ))}
+                                                    </tbody>
+                                                </table>
+                                            )}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         )}
 
                         {/* HISTORY */}
@@ -719,6 +1102,11 @@
                                     <div className="space-y-2">
                                         <label className="text-sm font-bold text-slate-700">{t.stg_def_lev}</label>
                                         <input type="number" value={defaultLeverage} onChange={(e) => setDefaultLeverage(e.target.value)} className="w-full h-12 rounded-lg bg-blue-50 border border-blue-100 px-4 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:bg-white transition-all font-medium" />
+                                    </div>
+                                    <div className="space-y-2 pt-4 border-t border-slate-100">
+                                        <label className="text-sm font-bold text-slate-700 flex items-center gap-1.5"><BookOpen className="w-4 h-4" />{t.stg_sheet_url}</label>
+                                        <input type="text" value={sheetUrl} onChange={(e) => setSheetUrl(e.target.value)} placeholder={t.stg_sheet_url_ph} className="w-full h-12 rounded-lg bg-blue-50 border border-blue-100 px-4 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:bg-white transition-all font-medium text-sm" />
+                                        <p className="text-xs text-slate-400">{t.stg_sheet_help}</p>
                                     </div>
                                     <button onClick={saveSettings} className="w-fit px-8 py-3 mt-4 bg-[#4285f4] hover:bg-[#3b78e7] text-white font-bold rounded-lg shadow-lg transition-all active:scale-95 flex items-center gap-2">{t.stg_save}</button>
                                 </div>
